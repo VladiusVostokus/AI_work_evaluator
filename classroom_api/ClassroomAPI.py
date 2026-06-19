@@ -46,7 +46,16 @@ class ClassroomAPI:
             return courses
         except HttpError as e:
             print(f"Error while get subjects: {e}")
-    
+
+    def get_subject_courseworks(self, course_id: str):
+        task_response = (self.servise['classroom'].courses()
+            .courseWork()
+            .list(courseId=course_id)
+            .execute()
+        )
+        tasks = task_response.get("courseWork", [])
+        return tasks
+
     def __download_files(self, ids: dict):
         try:
             for id in ids:
@@ -72,14 +81,8 @@ class ClassroomAPI:
             courses = self.get_subjects()
             result = {}
             for cousre in courses:
-                course_id = cousre['id']
                 result[cousre['name']] = []
-                task_response = (self.servise['classroom'].courses()
-                    .courseWork()
-                    .list(courseId=course_id)
-                    .execute()
-                )
-                tasks = task_response.get("courseWork", [])
+                tasks = self.get_subject_courseworks(cousre['id'])
                 for t in tasks:
                     description = t.get('description','')
                     if 'materials' in t:
@@ -100,5 +103,4 @@ class ClassroomAPI:
                     result[cousre['name']].append(task)
             return result
         except HttpError as e:
-            print(f"Error while getting classroom tasks: {e}")
-                        
+            print(f"Error while getting classroom tasks: {e}")                       
