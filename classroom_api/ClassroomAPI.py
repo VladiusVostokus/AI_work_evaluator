@@ -55,6 +55,29 @@ class ClassroomAPI:
         )
         tasks = task_response.get("courseWork", [])
         return tasks
+    
+    def get_all_submissions(self):
+        try:
+            result = []
+            courses = self.get_subjects()
+            page_token = None
+            while True:
+                for cousre in courses:
+                    course_id = cousre['id']
+                    submissions = self.servise['classroom'].courses().courseWork().studentSubmissions()
+                    tasks = self.get_subject_courseworks(cousre['id'])
+                    for t in tasks:
+                        response = (
+                            submissions.list(courseId=course_id, courseWorkId=t['id']).execute()
+                        )
+                        result.extend(response.get("studentSubmissions", []))
+                        print(submissions)
+                page_token = response.get("nextPageToken", None)
+                if not page_token:
+                    break       
+            return result
+        except HttpError as e:
+            print(f"Error while get submissions: {e}")
 
     def __download_files(self, ids: dict):
         try:
