@@ -71,7 +71,6 @@ class ClassroomAPI:
                             submissions.list(courseId=course_id, courseWorkId=t['id']).execute()
                         )
                         result.extend(response.get("studentSubmissions", []))
-                        print(submissions)
                 page_token = response.get("nextPageToken", None)
                 if not page_token:
                     break       
