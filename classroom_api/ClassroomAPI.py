@@ -73,10 +73,20 @@ class ClassroomAPI:
                         result.extend(response.get("studentSubmissions", []))
                 page_token = response.get("nextPageToken", None)
                 if not page_token:
-                    break       
+                    break
             return result
         except HttpError as e:
             print(f"Error while get submissions: {e}")
+
+    def get_submission_id_and_name(self, result):
+        submissions = {}
+        for submission in result:
+            subm = submission['assignmentSubmission']['attachments']
+            for subm_data in subm:
+                title = subm_data['driveFile']['title']
+                id = subm_data['driveFile']['id']
+                submissions[id] = title
+        return submissions
 
     def __download_files(self, ids: dict):
         try:
