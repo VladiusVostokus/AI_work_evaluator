@@ -12,6 +12,15 @@ class ConsoleUI():
         self.evaluation: str = evaluation_path
         self.dao: JSONSubjectDAO  = storeDAO
         self.classroom_api: ClassroomAPI = None
+        self.actions = {
+            's': self.create_subject,
+            't': self.create_task,
+            'c': self.check_task,
+            'q': self.exit_program,
+            'rs': self.rename_subject,
+            'ut': self.update_task,
+            'udb': self.update_db,
+        }
 
     def create_subject(self):
         print("Введіть назву дисципліни:")
@@ -21,3 +30,21 @@ class ConsoleUI():
             print(f"Дисципліна {subject} успішно створена\n")
         except Exception as e:
             print(f"Помилка під час створення дисципліни {e}\n")
+
+    def create_task(self):
+        pass
+
+    def check_task(self):
+        pass
+
+    def exit_program(self):
+        pass
+
+    def rename_subject(self):
+        pass
+
+    def update_task(self):
+        pass
+
+    def update_db(self):
+        pass
