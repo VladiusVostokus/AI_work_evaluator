@@ -55,20 +55,107 @@ class ConsoleUI():
             print(f"Помилка під час створення дисципліни {e}\n")
 
     def create_task(self):
-        pass
+        print("Оберіть дисципліну(вкажіть назву):")
+        subject = input()
+    
+        print("Введіть ім'я завдання(вкажіть назву):")
+        task_name = input()
+        print("Додайте опис завдання(вкажіть шлях до файлу):")
+        description_path = input()
+        description: str
+        criteria: str
+
+        desc_parser = work_parser(description_path)
+        description = desc_parser.get_parsed_data()
+    
+        print("Додайте критерії оцінювання(вкажіть шлях до файлу):")
+        criteria_path = input()
+        
+        crit_parser = work_parser(criteria_path)
+        criteria = crit_parser.get_parsed_data()
+    
+        task = Task(task_name, description, criteria)
+        try:
+            self.dao.create_task(task, subject)
+            print(f"Завдання {task_name} для дисципліни {subject} успішно створене\n")
+        except Exception as e:
+            print(f"Помилка під час створення завдання {e}\n")
+            return
 
     def check_task(self):
-        pass
+        print("Оберіть дисципліну(вкажіть назву):")
+        subject = input()
+    
+        print("Оберіть завдання для перевірки(вкажіть назву):")
+        task_name = input()
+    
+        print("Введіть шлях до файлу роботи:")
+        task_path = input()
+    
+        print("Введіть ім'я мовної моделі, яку хочете використати:")
+        llm_name = input()
+        llm = llm_api(llm_name)
+    
+        try:
+            task = self.dao.get_task_data(subject, task_name)
+            llm.form_message(subject, task_path, task)
+            llm.make_request()
+            short_id = str(uuid.uuid4().fields[-1])[:5]
+            llm_name = llm_name.replace(':','-')
+            evaluation_path = f'{self.evaluation}/{subject} {task_name} {llm_name}-{short_id}.txt'
+            evaluation_result = llm.get_response()
+            print(evaluation_result + '\n')
+            with open(evaluation_path, 'w', encoding='utf-8') as f:
+                f.write(evaluation_result)
+        except Exception as e:
+            print(f"Помилка під час перевірки завдання {e}\n")
 
     def exit_program(self):
         print("Завершення роботи програми")
         exit()
 
     def rename_subject(self):
-        pass
+        print('Введіть назву дисципліни, яку хочете оновити')
+        old_name = input()
+        print('Введіть нову назву дисципліни')
+        new_name = input()
+        try:
+            self.dao.rename_subject(old_name, new_name)
+            print(f"Дисципліну {old_name} перейменовано в {new_name}\n")
+        except Exception as e:
+            print(f"Помилка під час перейменування дисципліни: {e}\n")
 
     def update_task(self):
-        pass
+        print("Введіть ім'я дисципліни:")
+        subject = input()
+    
+        print("Оберіть завдання, яке хочете оновити (вкажіть назву):")
+        task_name = input()
+    
+        print("Введіть нове ім'я завдання, або натисніть Enter, якщо не хочете міняти назву")
+        new_name = input()
+        print("Вкажіть шлях до файлу нового опису завдання, або натисніть Enter, якщо не хочете міняти")
+        new_descr_path = input()
+    
+        if new_descr_path != "":
+            desc_parser = work_parser(new_descr_path)
+            new_description = desc_parser.get_parsed_data()
+        else: new_description = ''
+    
+        print("Вкажіть шлях до файлу нових критеріїв завдання, або натисніть Enter, якщо не хочете міняти")
+        new_crit_path = input()
+    
+        if new_crit_path != "":
+            crit_parser = work_parser(new_crit_path)
+            new_criteria = crit_parser.get_parsed_data()
+        else: new_criteria = ''
+    
+        task = Task(new_name, new_description, new_criteria)
+        try:
+            self.dao.update_task(subject, task_name, task)
+            print("Завдання успішно оновлене\n")
+        except Exception as e:
+            print(f"Помилка під час оновлення дисципліни: {e}\n")
 
     def update_db(self):
         print("Оновлення бази додасть дисципліни і завдання, яких не було і може оновити завдання існуючих дисциплін\n"\
