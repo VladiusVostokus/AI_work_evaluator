@@ -4,6 +4,7 @@ from store_api.json_subject_dao import JSONSubjectDAO
 from store_api.task_dto import Task
 from work_file_parsers.parser_factory import work_parser
 from classroom_api.ClassroomAPI import ClassroomAPI
+from classroom_api.build_classroom import build_classroom
 import os
 
 class ConsoleUI():
@@ -70,4 +71,21 @@ class ConsoleUI():
         pass
 
     def update_db(self):
-        pass
+        print("Оновлення бази додасть дисципліни і завдання, яких не було і може оновити завдання існуючих дисциплін\n"\
+                  "y - підтвердити оновлення\n" \
+                  "n - не оновлювати існуючі завдання, додати лише нові\n" \
+                  "q чи будь що інше, щоб відмінити дію")
+        confirm = input()
+        if confirm == 'q':
+            return
+        try:
+            if self.classroom is None:
+                self.classroom = build_classroom()
+            data = self.classroom.get_all_tasks()
+            if confirm == 'y':
+                self.dao.fill_db(data)
+            elif confirm == 'n':
+                self.dao.fill_db(data, True)
+            print("База даних успішно оновлена\n")
+        except Exception as e:
+            print(f"Помилка під час оновлення бази: {e}\n")
