@@ -22,6 +22,28 @@ class ConsoleUI():
             'udb': self.update_db,
         }
 
+    def startUI(self):
+        if len(os.listdir(self.store)) == 0:
+            print("У базі ще немає дисциплін")
+        while(True):
+            if not os.path.exists(self.evaluation):
+                os.mkdir(self.evaluation)
+            print("Оберіть дію:\n" \
+            "s - створити дисципліну\n" \
+            "t - створити завдання\n" \
+            "c - перевірити завдання\n" \
+            "rs - перейменувати дисципліну\n" \
+            "ut - оновити завдання\n" \
+            "q - зупинити роботу програми\n" \
+            "udb - оновити локальну базу даних за допомогою Google Classroom"
+            )
+            choise = input()
+            if choise not in self.actions:
+                print(f"{choise} некоректна дія, оберіть правильну дію")
+                continue
+            action = self.actions[choise]
+            action()
+
     def create_subject(self):
         print("Введіть назву дисципліни:")
         subject = input()
