@@ -13,4 +13,11 @@ class ConsoleUI():
         self.dao: JSONSubjectDAO  = storeDAO
         self.classroom_api: ClassroomAPI = None
 
-        
+    def create_subject(self):
+        print("Введіть назву дисципліни:")
+        subject = input()
+        try:
+            self.dao.create_subject(subject)
+            print(f"Дисципліна {subject} успішно створена\n")
+        except Exception as e:
+            print(f"Помилка під час створення дисципліни {e}\n")
