@@ -38,7 +38,8 @@ class ConsoleUI():
         pass
 
     def exit_program(self):
-        pass
+        print("Завершення роботи програми")
+        exit()
 
     def rename_subject(self):
         pass
