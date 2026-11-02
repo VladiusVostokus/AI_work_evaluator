@@ -136,20 +136,12 @@ class ConsoleUI():
         new_name = input()
         print("Вкажіть шлях до файлу нового опису завдання, або натисніть Enter, якщо не хочете міняти")
         new_descr_path = input()
-    
-        if new_descr_path != "":
-            desc_parser = work_parser(new_descr_path)
-            new_description = desc_parser.get_parsed_data()
-        else: new_description = ''
+        new_description = self.__get_file_content(new_descr_path)
     
         print("Вкажіть шлях до файлу нових критеріїв завдання, або натисніть Enter, якщо не хочете міняти")
         new_crit_path = input()
-    
-        if new_crit_path != "":
-            crit_parser = work_parser(new_crit_path)
-            new_criteria = crit_parser.get_parsed_data()
-        else: new_criteria = ''
-    
+        new_criteria = self.__get_file_content(new_crit_path)
+
         task = Task(new_name, new_description, new_criteria)
         try:
             self.dao.update_task(subject, task_name, task)
@@ -176,3 +168,11 @@ class ConsoleUI():
             print("База даних успішно оновлена\n")
         except Exception as e:
             print(f"Помилка під час оновлення бази: {e}\n")
+
+    def __get_file_content(self, path: str) -> str:
+        if path != "":
+            parser = work_parser(path)
+            content = parser.get_parsed_data()
+            return content
+        else:
+            return ''
