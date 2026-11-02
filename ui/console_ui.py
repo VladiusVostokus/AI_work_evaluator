@@ -84,7 +84,8 @@ class ConsoleUI():
 
     def check_task(self):
         print("Оберіть дисципліну(вкажіть назву):")
-        subject = input()
+        subject = self.__input_subject_that_exits()
+        if subject == 'q': return
     
         print("Оберіть завдання для перевірки(вкажіть назву):")
         task_name = input()
@@ -176,3 +177,11 @@ class ConsoleUI():
             return content
         else:
             return ''
+
+    def __input_subject_that_exits(self) -> str:
+        subject = input()
+        while (not self.dao.is_subject_exist(subject)):
+            print(f"Дисципліни {subject} не існує, введіть іншу назву, або q - щоб повернутися назад")
+            subject = input()
+            if (subject == 'q'): return 'q'
+        return subject
