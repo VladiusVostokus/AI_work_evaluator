@@ -92,7 +92,7 @@ class ConsoleUI():
         if task_name == 'q': return
     
         print("Введіть шлях до файлу роботи:")
-        task_path = input()
+        task_path = self.__input_path_that_exist()
     
         print("Введіть ім'я мовної моделі, яку хочете використати:")
         llm_name = input()
@@ -193,3 +193,12 @@ class ConsoleUI():
             task_name = input()
             if (task_name == 'q'): return 'q'
         return task_name
+
+    def __input_path_that_exist(self) -> str:
+        path = input()
+        while((not os.path.exists(path)) and path != ""):
+            print(f"Файл {path} не існує, введіть інший шлях, або" \
+                    "q - щоб повернутися назад чи натисніть Enter, якщо не хочете міняти")
+            path = input()
+            if (path) == 'q': return 'q'
+        return path
