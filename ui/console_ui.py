@@ -143,8 +143,8 @@ class ConsoleUI():
         if subject_name == 'q': return
     
         print("Оберіть завдання, яке хочете оновити (вкажіть назву):")
-        task_name = self.__input_task_name(subject_name=subject_name, should_exist=True)
-        if task_name == 'q': return
+        old_task_name = self.__input_task_name(subject_name=subject_name, should_exist=True)
+        if old_task_name == 'q': return
     
         print("Введіть нове ім'я завдання, або натисніть Enter, якщо не хочете міняти назву")
         new_task_name = self.__input_task_name(subject_name=subject_name, should_exist=False)
@@ -163,7 +163,7 @@ class ConsoleUI():
 
         task = Task(new_task_name, new_description, new_criteria)
         try:
-            self.dao.update_task(subject_name, task_name, task)
+            self.dao.update_task(subject_name, old_task_name, task)
             print("Завдання успішно оновлене\n")
         except Exception as e:
             print(f"Помилка під час оновлення дисципліни: {e}\n")
