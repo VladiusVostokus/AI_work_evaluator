@@ -56,7 +56,7 @@ class ConsoleUI():
 
     def create_task(self):
         print("Оберіть дисципліну(вкажіть назву):")
-        subject_name = self.__input_subject_that_exist()
+        subject_name = self.__input_subject_name(should_exist=True)
         if subject_name == 'q': return
     
         print("Введіть ім'я завдання(вкажіть назву):")
@@ -90,7 +90,7 @@ class ConsoleUI():
 
     def check_task(self):
         print("Оберіть дисципліну(вкажіть назву):")
-        subject_name = self.__input_subject_that_exist()
+        subject_name = self.__input_subject_name(should_exist=True)
         if subject_name == 'q': return
     
         print("Оберіть завдання для перевірки(вкажіть назву):")
@@ -125,11 +125,11 @@ class ConsoleUI():
 
     def rename_subject(self):
         print('Введіть назву дисципліни, яку хочете оновити')
-        old_subject_name = self.__input_subject_that_exist()
+        old_subject_name = self.__input_subject_name(should_exist=True)
         if old_subject_name == 'q': return
         
         print('Введіть нову назву дисципліни')
-        new_subject_name = self.__input_subject_that_not_exist()
+        new_subject_name = self.__input_subject_name(should_exist=False)
         if new_subject_name == 'q': return
         try:
             self.dao.rename_subject(old_subject_name, new_subject_name)
@@ -139,7 +139,7 @@ class ConsoleUI():
 
     def update_task(self):
         print("Введіть ім'я дисципліни:")
-        subject_name = self.__input_subject_that_exist()
+        subject_name = self.__input_subject_name(should_exist=True)
         if subject_name == 'q': return
     
         print("Оберіть завдання, яке хочете оновити (вкажіть назву):")
@@ -196,21 +196,21 @@ class ConsoleUI():
         else:
             return ''
 
-    def __input_subject_that_exist(self) -> str:
+    def __input_subject_name(self, should_exist: bool) -> str:
         subject_name = input()
-        while (not self.dao.is_subject_exist(subject_name)):
-            print(f"Дисципліни {subject_name} не існує, введіть іншу назву, або q - щоб повернутися назад")
-            subject_name = input()
-            if (subject_name == 'q'): return 'q'
+        if subject_name == 'q': return 'q'
+        if should_exist:
+            while (not self.dao.is_subject_exist(subject_name)):
+                print(f"Дисципліни {subject_name} не існує, введіть іншу назву, або q - щоб повернутися назад")
+                subject_name = input()
+                if (subject_name == 'q'): return 'q'
+        else:
+            while (self.dao.is_subject_exist(subject_name)):
+                print(f"Дисципліни {subject_name} вже існує, введіть іншу назву, або q - щоб повернутися назад")
+                subject_name = input()
+                if subject_name == 'q': return 'q'
         return subject_name
 
-    def __input_subject_that_not_exist(self) -> str:
-        subject_name = input()
-        while (self.dao.is_subject_exist(subject_name)):
-            print(f"Дисципліни {subject_name} вже існує, введіть іншу назву, або q - щоб повернутися назад")
-            subject_name = input()
-            if (subject_name == 'q'): return 'q'
-        return subject_name
 
     def __input_path_that_exist(self) -> str:
         path = input()
