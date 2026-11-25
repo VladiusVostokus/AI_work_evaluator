@@ -64,11 +64,11 @@ class ConsoleUI():
         if task_name == 'q': return
 
         print("Додайте опис завдання(вкажіть шлях до файлу):")
-        description_path = self.__input_path_that_exist()
+        description_path = self.__input_path()
         if description_path == 'q': return
 
         print("Додайте критерії оцінювання(вкажіть шлях до файлу):")
-        criteria_path = self.__input_path_that_exist()
+        criteria_path = self.__input_path()
         if criteria_path == 'q': return
 
         description: str
@@ -98,7 +98,7 @@ class ConsoleUI():
         if task_name == 'q': return
     
         print("Введіть шлях до файлу роботи:")
-        task_path = self.__input_path_that_exist()
+        task_path = self.__input_path()
         if task_path == 'q': return
     
         print("Введіть ім'я мовної моделі, яку хочете використати:")
@@ -151,12 +151,12 @@ class ConsoleUI():
         if new_task_name == 'q': return
 
         print("Вкажіть шлях до файлу нового опису завдання, або натисніть Enter, якщо не хочете міняти")
-        new_descr_path = self.__input_path_that_exist()
+        new_descr_path = self.__input_path()
         if new_descr_path == 'q': return
         new_description = self.__get_file_content(new_descr_path)
     
         print("Вкажіть шлях до файлу нових критеріїв завдання, або натисніть Enter, якщо не хочете міняти")
-        new_crit_path = self.__input_path_that_exist()
+        new_crit_path = self.__input_path()
         if new_crit_path == 'q': return
 
         new_criteria = self.__get_file_content(new_crit_path)
@@ -212,7 +212,7 @@ class ConsoleUI():
         return subject_name
 
 
-    def __input_path_that_exist(self) -> str:
+    def __input_path(self) -> str:
         path = input()
         while((not os.path.exists(path)) and path != ""):
             print(f"Файл {path} не існує, введіть інший шлях, або" \
