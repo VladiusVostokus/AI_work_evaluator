@@ -56,7 +56,7 @@ class ConsoleUI():
 
     def create_task(self):
         print("Оберіть дисципліну(вкажіть назву):")
-        subject = self.__input_subject_that_exits()
+        subject = self.__input_subject_that_exist()
         if subject == 'q': return
     
         print("Введіть ім'я завдання(вкажіть назву):")
@@ -90,7 +90,7 @@ class ConsoleUI():
 
     def check_task(self):
         print("Оберіть дисципліну(вкажіть назву):")
-        subject = self.__input_subject_that_exits()
+        subject = self.__input_subject_that_exist()
         if subject == 'q': return
     
         print("Оберіть завдання для перевірки(вкажіть назву):")
@@ -125,11 +125,11 @@ class ConsoleUI():
 
     def rename_subject(self):
         print('Введіть назву дисципліни, яку хочете оновити')
-        old_name = self.__input_subject_that_exits()
+        old_name = self.__input_subject_that_exist()
         if old_name == 'q': return
         
         print('Введіть нову назву дисципліни')
-        new_name = self.__input_subject_that_not_exits()
+        new_name = self.__input_subject_that_not_exist()
         if new_name == 'q': return
         try:
             self.dao.rename_subject(old_name, new_name)
@@ -139,7 +139,7 @@ class ConsoleUI():
 
     def update_task(self):
         print("Введіть ім'я дисципліни:")
-        subject = self.__input_subject_that_exits()
+        subject = self.__input_subject_that_exist()
         if subject == 'q': return
     
         print("Оберіть завдання, яке хочете оновити (вкажіть назву):")
@@ -158,7 +158,7 @@ class ConsoleUI():
         print("Вкажіть шлях до файлу нових критеріїв завдання, або натисніть Enter, якщо не хочете міняти")
         new_crit_path = self.__input_path_that_exist()
         if new_crit_path == 'q': return
-        
+
         new_criteria = self.__get_file_content(new_crit_path)
 
         task = Task(new_name, new_description, new_criteria)
@@ -177,9 +177,9 @@ class ConsoleUI():
         if confirm == 'q':
             return
         try:
-            if self.classroom is None:
-                self.classroom = build_classroom()
-            data = self.classroom.get_all_tasks()
+            if self.classroom_api is None:
+                self.classroom_api = build_classroom()
+            data = self.classroom_api.get_all_tasks()
             if confirm == 'y':
                 self.dao.fill_db(data)
             elif confirm == 'n':
@@ -196,7 +196,7 @@ class ConsoleUI():
         else:
             return ''
 
-    def __input_subject_that_exits(self) -> str:
+    def __input_subject_that_exist(self) -> str:
         subject = input()
         while (not self.dao.is_subject_exist(subject)):
             print(f"Дисципліни {subject} не існує, введіть іншу назву, або q - щоб повернутися назад")
@@ -204,20 +204,13 @@ class ConsoleUI():
             if (subject == 'q'): return 'q'
         return subject
 
-    def __input_subject_that_not_exits(self) -> str:
+    def __input_subject_that_not_exist(self) -> str:
         subject = input()
         while (self.dao.is_subject_exist(subject)):
             print(f"Дисципліни {subject} вже існує, введіть іншу назву, або q - щоб повернутися назад")
             subject = input()
             if (subject == 'q'): return 'q'
         return subject
-
-    def __input_subject_that_exits(self, subject: str) -> str:
-        while (not self.dao.is_task_exist(subject, task_name)):
-            print(f"Завдання {task_name} не існує, введіть іншу назву, або q - щоб повернутися назад")
-            task_name = input()
-            if (task_name == 'q'): return 'q'
-        return task_name
 
     def __input_path_that_exist(self) -> str:
         path = input()
@@ -237,9 +230,9 @@ class ConsoleUI():
         return task_name
 
     def __input_task_that_exist(self, subject):
+        task_name = input()
+        while (not self.dao.is_task_exist(subject, task_name)):
+            print(f"Завдання {task_name} не існує, введіть іншу назву, або q - щоб повернутися назад")
             task_name = input()
-            while (not self.dao.is_task_exist(subject, task_name)):
-                print(f"Завдання {task_name} yt існує, введіть іншу назву, або q - щоб повернутися назад")
-                task_name = input()
-                if (task_name == 'q'): return 'q'
-            return task_name
+            if (task_name == 'q'): return 'q'
+        return task_name
