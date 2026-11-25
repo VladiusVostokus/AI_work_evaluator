@@ -56,21 +56,27 @@ class ConsoleUI():
 
     def create_task(self):
         print("Оберіть дисципліну(вкажіть назву):")
-        subject = input()
+        subject = self.__input_subject_that_exits()
+        if subject == 'q': return
     
         print("Введіть ім'я завдання(вкажіть назву):")
-        task_name = input()
+        task_name = self.__input_task_that_not_exist(subject)
+        if task_name == 'q': return
+
         print("Додайте опис завдання(вкажіть шлях до файлу):")
-        description_path = input()
+        description_path = self.__input_path_that_exist()
+        if description_path == 'q': return
+
+        print("Додайте критерії оцінювання(вкажіть шлях до файлу):")
+        criteria_path = self.__input_path_that_exist()
+        if criteria_path == 'q': return
+
         description: str
         criteria: str
 
         desc_parser = work_parser(description_path)
         description = desc_parser.get_parsed_data()
-    
-        print("Додайте критерії оцінювання(вкажіть шлях до файлу):")
-        criteria_path = input()
-        
+
         crit_parser = work_parser(criteria_path)
         criteria = crit_parser.get_parsed_data()
     
@@ -202,3 +208,11 @@ class ConsoleUI():
             path = input()
             if (path) == 'q': return 'q'
         return path
+
+    def __input_task_that_not_exist(self, subject):
+        task_name = input()
+        while (self.dao.is_task_exist(subject, task_name)):
+            print(f"Завдання {task_name} вже існує, введіть іншу назву, або q - щоб повернутися назад")
+            task_name = input()
+            if (task_name == 'q'): return 'q'
+        return task_name
