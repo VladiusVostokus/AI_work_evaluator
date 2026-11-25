@@ -1,11 +1,11 @@
 from classroom_api.ClassroomAPI import ClassroomAPI
 
-
-def build_classroom():
-    SCOPES = ["https://www.googleapis.com/auth/classroom.courses.readonly", 
+SCOPES = ["https://www.googleapis.com/auth/classroom.courses.readonly", 
             "https://www.googleapis.com/auth/classroom.coursework.students",
             "https://www.googleapis.com/auth/drive.readonly"
         ]
+
+def build_classroom():
     credentials = "credentials.json"
     token = "token.json"
     api = ClassroomAPI(SCOPES, credentials, token)
