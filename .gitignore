@@ -10,3 +10,4 @@ jsondb
 credentials.json
 token.json
 evaluation
+*.png

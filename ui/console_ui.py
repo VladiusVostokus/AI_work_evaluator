@@ -10,7 +10,7 @@ import os
 class ConsoleUI():
     def __init__(self, evaluation_path: str, storeDAO: JSONSubjectDAO):
         self.evaluation: str = evaluation_path
-        self.dao: JSONSubjectDAO  = storeDAO
+        self.dao: JSONSubjectDAO = storeDAO
         self.classroom_api: ClassroomAPI = None
         self.actions = {
             's': self.create_subject,

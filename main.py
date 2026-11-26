@@ -1,7 +1,7 @@
 from store_api.json_subject_dao import JSONSubjectDAO
 from ui.console_ui import ConsoleUI
 
-store_path = 'jsondb_a'
+store_path = 'jsondb'
 evaluation_path = 'evaluation'
 store_dao = JSONSubjectDAO(store_path)
 
