@@ -21,7 +21,7 @@ class JSONSubjectDAO(SubjectDAO):
         else:
             raise Exception("Subject already exist")
         
-    def get_subject_data(self, name: str):
+    def get_subject_data(self, name: str) -> dict:
         subject_path = f'{self.store}/{name}.json'
         if os.path.exists(subject_path):
             with open(subject_path, 'r', encoding='utf-8') as s:
@@ -49,7 +49,7 @@ class JSONSubjectDAO(SubjectDAO):
             raise Exception("Delete error: subject doesn't exist")
         
 
-    def create_task(self, task_data: Task, subject: str):
+    def create_task(self, task_data: Task, subject: str) -> dict:
         subject_path = f'{self.store}/{subject}.json'
         if not os.path.exists(subject_path):
             raise Exception("Subject doesn't exist to create task")
@@ -72,7 +72,7 @@ class JSONSubjectDAO(SubjectDAO):
         with open(subject_path, 'w', encoding='utf-8') as t:
             json.dump(data, t, ensure_ascii=False, indent=2)
 
-    def get_task_data(self, subject: str, task: str):
+    def get_task_data(self, subject: str, task: str) -> Task:
         subject_path = f'{self.store}/{subject}.json'
         if os.path.exists(subject_path):
             with open(subject_path, 'r', encoding='utf-8') as s:
@@ -132,7 +132,7 @@ class JSONSubjectDAO(SubjectDAO):
             return True
         return False
     
-    def is_task_exist(self, subject: str, task: str):
+    def is_task_exist(self, subject: str, task: str) -> bool:
         subject_path = f'{self.store}/{subject}.json'
         with open(subject_path, 'r', encoding='utf-8') as t:
             try:

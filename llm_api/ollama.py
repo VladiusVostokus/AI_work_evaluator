@@ -5,7 +5,7 @@ from work_file_parsers.parser_factory import work_parser
 from store_api.task_dto import Task
 
 class OllamaAi(LLMModel):
-    def __init__(self, modelname):
+    def __init__(self, modelname: str):
         self.model = modelname
 
     def form_message(self, subject_name: str, task_path: str, task_data: Task):
@@ -33,5 +33,5 @@ class OllamaAi(LLMModel):
             ],
         )
 
-    def get_response(self):
+    def get_response(self) -> str:
         return self.response.message.content

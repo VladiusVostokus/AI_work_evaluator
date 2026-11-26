@@ -6,7 +6,7 @@ class PdfParser(WorkParser):
     def __init__(self, filename):
         self.file = filename
 
-    def get_all_content(self):
+    def get_all_content(self) -> list:
         data = pymupdf.open(self.file)
         result = []
         for page in data:
@@ -41,7 +41,7 @@ class PdfParser(WorkParser):
                                 result.append({'type':'text', 'data': text}) 
             return result
 
-    def get_parsed_data(self):
+    def get_parsed_data(self) -> str:
         file_content = self.get_all_content()
         parsed_data = mark_table_bounds(file_content)
         return parsed_data

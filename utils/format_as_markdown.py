@@ -1,4 +1,4 @@
-def format_as_markdown(file_table):
+def format_as_markdown(file_table: list) -> str:
     if not file_table:
         return ''
     markdown = ''

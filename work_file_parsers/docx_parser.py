@@ -26,7 +26,7 @@ class DocxParser(WorkParser):
             elif isinstance(child, CT_Tbl):
                 yield Table(child, doc)
 
-    def get_all_content(self):
+    def get_all_content(self) -> list:
         document = Document(self.file)
         result = []
         for item in self.__generate_doc_objects(document):
@@ -42,7 +42,7 @@ class DocxParser(WorkParser):
                 result.append({'type':'table', 'data': table_data})
         return result
 
-    def get_parsed_data(self):
+    def get_parsed_data(self) -> str:
         file_content = self.get_all_content()
         parsed_data = mark_table_bounds(file_content)
         return parsed_data

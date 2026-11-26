@@ -1,6 +1,6 @@
 from utils.format_as_markdown import format_as_markdown
 
-def mark_table_bounds(file_content):
+def mark_table_bounds(file_content: list) -> str:
     marked_text = ''
     if not file_content:
         return ''

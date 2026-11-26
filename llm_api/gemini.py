@@ -8,7 +8,7 @@ from store_api.task_dto import Task
 
 
 class Gemini(LLMModel):
-    def __init__(self, model_name):
+    def __init__(self, model_name: str):
         load_dotenv()
         GEM_API = os.getenv('GEM_API') 
         self.client = genai.Client(api_key=GEM_API)
@@ -43,5 +43,5 @@ class Gemini(LLMModel):
         ]
     )
 
-    def get_response(self):
+    def get_response(self) -> str:
         return self.response.text

@@ -7,7 +7,7 @@ from work_file_parsers.parser_factory import work_parser
 from store_api.task_dto import Task
 
 class MistralAi(LLMModel):
-    def __init__(self, model_name):
+    def __init__(self, model_name: str):
         load_dotenv()
         MISTR_API = os.getenv('MISTR_API') 
         self.client = Mistral(api_key=MISTR_API)
@@ -38,5 +38,5 @@ class MistralAi(LLMModel):
             ],
         )
 
-    def get_response(self):
+    def get_response(self) -> str:
         return self.response.choices[0].message.content
