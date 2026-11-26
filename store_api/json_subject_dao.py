@@ -9,6 +9,10 @@ class JSONSubjectDAO(SubjectDAO):
         if not os.path.exists(store):
             os.mkdir(store)
 
+    def is_empty(self) -> bool:
+        if len(os.listdir(self.store)) == 0:
+            return True
+
     def create_subject(self, name: str):
         subject_path = f'{self.store}/{name}.json'
         if not os.path.exists(subject_path):

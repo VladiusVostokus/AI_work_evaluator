@@ -8,8 +8,7 @@ from classroom_api.build_classroom import build_classroom
 import os
 
 class ConsoleUI():
-    def __init__(self, store_path: str, evaluation_path: str, storeDAO: JSONSubjectDAO):
-        self.store: str = store_path
+    def __init__(self, evaluation_path: str, storeDAO: JSONSubjectDAO):
         self.evaluation: str = evaluation_path
         self.dao: JSONSubjectDAO  = storeDAO
         self.classroom_api: ClassroomAPI = None
@@ -24,7 +23,7 @@ class ConsoleUI():
         }
 
     def startUI(self):
-        if len(os.listdir(self.store)) == 0:
+        if self.dao.is_empty():
             print("У базі ще немає дисциплін")
         while(True):
             if not os.path.exists(self.evaluation):
